@@ -13,6 +13,10 @@ public class Main {
 
         // Dev obj = (Dev) context.getBean("dev");
         // obj.build();
-       
+
+        Dev obj = (Dev) context.getBean("dev");
+        // obj.setAge(22);
+        // System.out.println(obj.getAge());   
+        obj.build();    
     }
 }
