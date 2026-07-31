@@ -4,24 +4,29 @@
     xsi:schemaLocation="
         http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!-- bean definitions here -->
-
-    <bean id="dev" class = "com.dishika.Dev">
-        <!-- <property name="age" value="14"></property>   
-        THIS IS HOW WE USE SETTER INJECTION  -->
+    <!-- <bean id="dev" class = "com.dishika.Dev">
+        <property name="age" value="14"></property>   
+        THIS IS HOW WE USE SETTER INJECTION 
 
         <constructor-arg value="10"></constructor-arg>
-        <!-- THIS IS HOW WE USE CONSTRUCTOR INJECTION -->
+         THIS IS HOW WE USE CONSTRUCTOR INJECTION
 
-        <!-- <property name="laptop" ref="laptop"></property>   -->
+        <property name="laptop" ref="laptop"></property>  
         
-        <!-- laptop in ref is the laptop from the bean which is of laptop -->
-        <!-- cant assign a value directly as it is a reference variable, age was a primitive variable -->
+        laptop in ref is the laptop from the bean which is of laptop
+        cant assign a value directly as it is a reference variable, age was a primitive variable
 
         <constructor-arg ref = "laptop"></constructor-arg>
+    </bean> -->
+
+    <bean id="dev" class = "com.dishika.Dev" autowire="byType">     
+        <!-- autowire="byName" - checks for the name of comp (Computer comp), autowire="byType"  checks for type comp-->
+        <!-- <property name="comp" ref="laptop"></property> -->
     </bean>
 
-    <bean id="dev1" class = "com.dishika.Dev"></bean>
-    <bean id="laptop" class = "com.dishika.Laptop"></bean>
+    <!-- <bean id="laptop" class = "com.dishika.Laptop"></bean> -->
+
+    <bean id="comp" class = "com.dishika.Laptop"></bean>
+    <bean id="comp1" class="com.dishika.Desktop" primary="true"></bean>
 
 </beans>
