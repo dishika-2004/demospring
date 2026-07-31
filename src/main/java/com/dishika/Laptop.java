@@ -1,10 +1,11 @@
 package com.dishika;
 
-public class Laptop {
+public class Laptop implements Computer {
     public Laptop(){
         System.out.println("Laptop constructor..");
     }
+    @Override
     public void Compile(){
-        System.out.println("Compiling....");
+        System.out.println("Compiling in laptop....");
     }
 }
